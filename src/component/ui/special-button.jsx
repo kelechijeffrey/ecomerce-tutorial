@@ -1,13 +1,21 @@
 import React from "react";
 import clsx from "clsx";
 
-const Button = ({ id, title, leftIcon, rightIcon, containerClass }) => {
+const Button = ({
+  id,
+  title,
+  leftIcon,
+  rightIcon,
+  containerClass,
+  onClick,
+}) => {
   return (
     <button
       id={id?.toString()}
       className={clsx("group relative z-10 w-fit ", containerClass)}
+      onClick={onClick}
     >
-      <span className="h-4 w-4 rounded-full bg-white transition-opacity duration-500" />
+      <span className="h-4 w-4 rounded-full text-black transition-opacity duration-500" />
       {leftIcon && <span className="inline-flex items-center">{leftIcon}</span>}
 
       <span className="relative inline-flex overflow-hidden font-general text-xs uppercase">

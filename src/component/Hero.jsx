@@ -1,17 +1,17 @@
 import React, { useEffect, useState } from "react";
 import Button from "./ui/special-button";
+import { Link } from "react-router-dom";
+import Spotify from "./ui/Spotify";
 
 const Hero = () => {
   const [time, setTime] = useState(null);
 
   useEffect(() => {
-    // Mock data (simulating what the API would return)
     const mockData = {
       dateTime: "2025-11-07T12:45:32",
       timeZone: "London",
     };
 
-    // Simulate API delay
     setTimeout(() => {
       console.log("✅ Using mock time data:", mockData);
       setTime(mockData);
@@ -19,6 +19,14 @@ const Hero = () => {
   }, []);
 
   if (!time) return <p className="text-white text-center">Loading...</p>;
+
+  const menuItems = [
+    { title: "Shop", path: "/shop" },
+    { title: "Accessories", path: "/accessories" },
+    { title: "Brand", path: "/brand" },
+    { title: "Journal", path: "/journal" },
+    { title: "Contact", path: "/contact" },
+  ];
 
   return (
     <section className="relative h-screen w-full overflow-hidden">
@@ -36,21 +44,13 @@ const Hero = () => {
           Jeff.
         </h1>
         <ul className="max-w-2xl mx-auto">
-          <li className="mb-2">
-            <Button title="shop" />
-          </li>
-          <li className="mb-2">
-            <Button title="accessories" />
-          </li>
-          <li className="mb-2">
-            <Button title="Brand" />
-          </li>
-          <li className="mb-2">
-            <Button title="Journal" />
-          </li>
-          <li className="mb-2">
-            <Button title="Contact" />
-          </li>
+          {menuItems.map(({ title, path }) => (
+            <li key={path} className="mb-2">
+              <Link to={path}>
+                <Button title={title} />
+              </Link>
+            </li>
+          ))}
         </ul>
       </nav>
 
@@ -62,6 +62,9 @@ const Hero = () => {
             hour12: false,
           })}
         </p>
+      </div>
+      <div className="absolute bottom-5 left-5 z-50">
+        <Spotify />
       </div>
     </section>
   );

@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: "Clash Display";
-  src: url("./fonts/ClashDisplay-Regular.otf") format("opentype");
+  src: url("/fonts/ClashDisplay-Regular.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -10,7 +10,7 @@
 
 @font-face {
   font-family: "Clash Display";
-  src: url("./fonts/ClashDisplay-Medium.otf") format("opentype");
+  src: url("/fonts/ClashDisplay-Medium.otf") format("opentype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -18,7 +18,7 @@
 
 @font-face {
   font-family: "Nohemi";
-  src: url("./fonts/Nohemi-Regular.otf") format("opentype");
+  src: url("/fonts/Nohemi-Regular.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -26,7 +26,7 @@
 
 @font-face {
   font-family: "Nohemi";
-  src: url("./fonts/Nohemi-SemiBold.otf") format("opentype");
+  src: url("/fonts/Nohemi-SemiBold.otf") format("opentype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -39,7 +39,6 @@ html {
 }
 
 body {
-  background-color: #161616;
   font-family: "Clash Display", serif;
 
   margin: 0;
@@ -49,7 +48,6 @@ body {
 }
 
 a {
-  text-decoration: none;
   font-family: "Nohemi", sans-serif;
 }
 
@@ -58,8 +56,6 @@ input,
 textarea,
 select {
   font: inherit;
-  color: inherit;
-  background: none;
   border: none;
   outline: none;
 }
@@ -75,7 +71,6 @@ h3,
 h4,
 h5,
 h6 {
-  
   font-family: "Nohemi", sans-serif;
 }
 
